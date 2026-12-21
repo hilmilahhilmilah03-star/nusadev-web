@@ -39,11 +39,15 @@ Route::middleware('auth')->group(function () {
     });
 
     // ======================================================
-    // BLOK 3: DAFTAR & CRUD LOWONGAN (RIFA - feat/lowongan-crud)
+    // BLOK 3: DAFTAR & CRUD LOWONGAN (RIFA - fitur-transaksi)
     // ======================================================
     Route::get('/lowongan', [LowonganController::class, 'index'])->name('lowongan.index');
-    // Rifa tambahkan route create, store, show, edit, update, destroy di bawah baris ini
-    // (pastikan /lowongan/create diletakkan SEBELUM /lowongan/{id})
+    Route::get('/lowongan/create', [LowonganController::class, 'create'])->name('lowongan.create');
+    Route::post('/lowongan', [LowonganController::class, 'store'])->name('lowongan.store');
+    Route::get('/lowongan/{id}', [LowonganController::class, 'show'])->name('lowongan.show');
+    Route::get('/lowongan/{id}/edit', [LowonganController::class, 'edit'])->name('lowongan.edit');
+    Route::put('/lowongan/{id}', [LowonganController::class, 'update'])->name('lowongan.update');
+    Route::delete('/lowongan/{id}', [LowonganController::class, 'destroy'])->name('lowongan.destroy');
 
     // ======================================================
     // BLOK 4: TRANSAKSI & RIWAYAT LAMARAN (KAIRA - feat/lamaran-riwayat)
