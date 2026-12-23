@@ -54,5 +54,9 @@ Route::middleware('auth')->group(function () {
     // ======================================================
     Route::get('/lamaran/create', [LamaranController::class, 'create'])->name('lamaran.create');
     Route::get('/lamaran/riwayat', [LamaranController::class, 'riwayat'])->name('lamaran.riwayat');
-    // Kaira tambahkan route store, terima, tolak, selesai di bawah baris ini
+    Route::post('/lamaran', [LamaranController::class, 'store'])->name('lamaran.store');
+    Route::patch('/lamaran/{id}/terima', [LamaranController::class, 'terima'])->name('lamaran.terima');
+    Route::patch('/lamaran/{id}/tolak', [LamaranController::class, 'tolak'])->name('lamaran.tolak');
+    Route::patch('/lamaran/{id}/selesai', [LamaranController::class, 'selesai'])->name('lamaran.selesai');
+
 });
