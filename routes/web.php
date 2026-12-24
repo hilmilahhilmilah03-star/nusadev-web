@@ -34,8 +34,9 @@ Route::middleware('auth')->group(function () {
     // BLOK 2: MASTER DATA KHUSUS ADMIN (HILMI - feat/auth-master)
     // ======================================================
     Route::middleware('role:admin')->group(function () {
-        Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+        Route::resource('kategori', KategoriController::class)->except(['show']);
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::resource('users', UserController::class)->except(['show']);
     });
 
     // ======================================================
