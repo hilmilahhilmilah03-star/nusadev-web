@@ -1,17 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat & Manajemen Lamaran')
+@section('title', auth()->user()->role === 'pemberi_kerja' ? 'Pelamar Masuk' : 'Riwayat & Manajemen Lamaran')
 
 @section('content')
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
         <div>
-            <h2 style="font-size:18px; font-weight:700;">Riwayat & Manajemen Lamaran</h2>
+            <h2 style="font-size:18px; font-weight:700;">
+                {{ auth()->user()->role === 'pemberi_kerja' ? 'Pelamar Masuk' : 'Riwayat & Manajemen Lamaran' }}
+            </h2>
             <p style="font-size:13px; color:#64748B; margin-top:2px;">
                 Total Upah Proyek Selesai (sesuai filter): <strong style="color:#047857;">Rp {{ number_format($totalUpahSelesai, 0, ',', '.') }}</strong>
             </p>
         </div>
-        <a href="{{ route('lamaran.create') }}" class="btn btn-primary">+ Ajukan Lamaran</a>
+        @if(auth()->user()->role !== 'pemberi_kerja')
+            <a href="{{ route('lamaran.create') }}" class="btn btn-primary">+ Ajukan Lamaran</a>
+        @endif
     </div>
+
 
     <div class="card" style="margin-bottom:16px;">
         <form method="GET" action="{{ route('lamaran.riwayat') }}" style="display:flex; gap:10px; flex-wrap:wrap;">

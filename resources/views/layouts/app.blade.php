@@ -172,10 +172,14 @@
             <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">Master Pengguna</a>
         @endif
 
-        <div class="menu-label">Operasional</div>
+            <div class="menu-label">Operasional</div>
         <a href="{{ route('lowongan.index') }}" class="nav-link {{ request()->routeIs('lowongan.*') ? 'active' : '' }}">Daftar Lowongan</a>
-        <a href="{{ route('lamaran.create') }}" class="nav-link {{ request()->routeIs('lamaran.create') ? 'active' : '' }}">Transaksi Lamaran</a>
-        <a href="{{ route('lamaran.riwayat') }}" class="nav-link {{ request()->routeIs('lamaran.riwayat') ? 'active' : '' }}">Riwayat Lamaran</a>
+        @if(auth()->user()->role === 'pemberi_kerja')
+            <a href="{{ route('lamaran.riwayat') }}" class="nav-link {{ request()->routeIs('lamaran.riwayat') ? 'active' : '' }}">Pelamar Masuk</a>
+        @else
+            <a href="{{ route('lamaran.create') }}" class="nav-link {{ request()->routeIs('lamaran.create') ? 'active' : '' }}">Transaksi Lamaran</a>
+            <a href="{{ route('lamaran.riwayat') }}" class="nav-link {{ request()->routeIs('lamaran.riwayat') ? 'active' : '' }}">Riwayat Lamaran</a>
+        @endif
 
         <div class="sidebar-footer">
             <div class="user-box">
