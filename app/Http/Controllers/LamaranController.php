@@ -14,6 +14,13 @@ class LamaranController extends Controller
 {
     public function create(Request $request)
     {
+        $user = Auth::user();
+
+        // Pemberi kerja tidak boleh membuka form pengajuan lamaran
+        if ($user->role === 'pemberi_kerja') {
+            abort(403, 'Pemberi Kerja tidak dapat mengajukan lamaran.');
+        }
+
         $lowonganList = Lowongan::with(['kategori', 'pemberiKerja'])
             ->where('status_lowongan', 'terbuka')
             ->orderByDesc('id_lowongan')
@@ -31,6 +38,11 @@ class LamaranController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
+
+        // Pemberi kerja tidak boleh mengirim lamaran
+        if ($user->role === 'pemberi_kerja') {
+            abort(403, 'Pemberi Kerja tidak dapat mengajukan lamaran.');
+        }
 
         $rules = [
             'id_lowongan' => ['required', 'exists:lowongan,id_lowongan'],
@@ -130,17 +142,18 @@ class LamaranController extends Controller
             abort(403, 'Hanya Admin atau Pemberi Kerja yang dapat menerima lamaran.');
         }
 
+        if ($user->role === 'pemberi_kerja' && $lamaran->lowongan->id_pemberi_kerja !== $user->id_user) {
+            abort(403, 'Anda tidak berhak memproses lamaran pada lowongan ini.');
+        }
+
         DB::transaction(function () use ($lamaran) {
-            // Terima lamaran yang dipilih
             $lamaran->update(['status_lamaran' => 'diterima']);
 
-            // Tolak otomatis lamaran lain untuk lowongan yang sama
             Lamaran::where('id_lowongan', $lamaran->id_lowongan)
                 ->where('id_lamaran', '!=', $lamaran->id_lamaran)
                 ->where('status_lamaran', 'menunggu')
                 ->update(['status_lamaran' => 'ditolak']);
 
-            // Kunci status lowongan jadi sedang_dikerjakan
             $lamaran->lowongan->update(['status_lowongan' => 'sedang_dikerjakan']);
         });
 
@@ -149,11 +162,15 @@ class LamaranController extends Controller
 
     public function tolak($id)
     {
-        $lamaran = Lamaran::findOrFail($id);
+        $lamaran = Lamaran::with('lowongan')->findOrFail($id);
         $user = Auth::user();
 
         if (! in_array($user->role, ['admin', 'pemberi_kerja'], true)) {
             abort(403, 'Hanya Admin atau Pemberi Kerja yang dapat menolak lamaran.');
+        }
+
+        if ($user->role === 'pemberi_kerja' && $lamaran->lowongan->id_pemberi_kerja !== $user->id_user) {
+            abort(403, 'Anda tidak berhak memproses lamaran pada lowongan ini.');
         }
 
         $lamaran->update(['status_lamaran' => 'ditolak']);
@@ -168,6 +185,10 @@ class LamaranController extends Controller
 
         if (! in_array($user->role, ['admin', 'pemberi_kerja'], true)) {
             abort(403, 'Hanya Admin atau Pemberi Kerja yang dapat menandai proyek selesai.');
+        }
+
+        if ($user->role === 'pemberi_kerja' && $lamaran->lowongan->id_pemberi_kerja !== $user->id_user) {
+            abort(403, 'Anda tidak berhak menyelesaikan lamaran pada lowongan ini.');
         }
 
         DB::transaction(function () use ($lamaran) {
