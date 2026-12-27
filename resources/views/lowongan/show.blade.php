@@ -3,15 +3,23 @@
 @section('title', 'Detail Lowongan')
 
 @section('content')
+@php $role = Auth::user()->role ?? null; @endphp
+
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
     <a href="{{ route('lowongan.index') }}" class="btn btn-soft-gray" style="width: auto;">← Kembali ke Daftar Lowongan</a>
     <div style="display: flex; gap: 8px;">
-        <a href="{{ route('lowongan.edit', $lowongan->id_lowongan) }}" class="btn btn-primary">Edit Lowongan</a>
-        <form method="POST" action="{{ route('lowongan.destroy', $lowongan->id_lowongan) }}" onsubmit="return confirm('Yakin ingin menghapus lowongan ini?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="btn btn-soft-danger" style="width: auto;">Hapus</button>
-        </form>
+        @if($role === 'freelancer' && $lowongan->status_lowongan === 'terbuka')
+            <a href="{{ route('lamaran.create', ['id_lowongan' => $lowongan->id_lowongan]) }}" class="btn btn-primary">Lamar Sekarang</a>
+        @endif
+
+        @if($role === 'admin' || ($role === 'pemberi_kerja' && $lowongan->id_pemberi_kerja === Auth::user()->id_user))
+            <a href="{{ route('lowongan.edit', $lowongan->id_lowongan) }}" class="btn btn-primary">Edit Lowongan</a>
+            <form method="POST" action="{{ route('lowongan.destroy', $lowongan->id_lowongan) }}" onsubmit="return confirm('Yakin ingin menghapus lowongan ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-soft-danger" style="width: auto;">Hapus</button>
+            </form>
+        @endif
     </div>
 </div>
 

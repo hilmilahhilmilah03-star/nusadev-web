@@ -42,12 +42,16 @@
 @endpush
 
 @section('content')
+@php $role = Auth::user()->role ?? null; @endphp
+
 <div class="header-row">
     <div>
         <div style="font-size: 16px; font-weight: 700;">Katalog Micro-Job & Freelance</div>
         <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">Temukan atau kelola pekerjaan lokal yang tersedia</div>
     </div>
-    <a href="{{ route('lowongan.create') }}" class="btn btn-primary">+ Tambah Lowongan</a>
+    @if(in_array($role, ['admin', 'pemberi_kerja']))
+        <a href="{{ route('lowongan.create') }}" class="btn btn-primary">+ Tambah Lowongan</a>
+    @endif
 </div>
 
 <div class="card" style="margin-bottom: 20px;">
@@ -116,12 +120,19 @@
                     <td>
                         <div class="action-group">
                             <a href="{{ route('lowongan.show', $item->id_lowongan) }}" class="btn btn-soft-gray" style="width: auto; padding: 6px 10px;">Detail</a>
-                            <a href="{{ route('lowongan.edit', $item->id_lowongan) }}" class="btn btn-primary" style="padding: 6px 10px;">Edit</a>
-                            <form method="POST" action="{{ route('lowongan.destroy', $item->id_lowongan) }}" onsubmit="return confirm('Yakin ingin menghapus lowongan ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-soft-danger" style="width: auto; padding: 6px 10px;">Hapus</button>
-                            </form>
+
+                            @if($role === 'freelancer' && $item->status_lowongan === 'terbuka')
+                                <a href="{{ route('lamaran.create', ['id_lowongan' => $item->id_lowongan]) }}" class="btn btn-primary" style="padding: 6px 10px;">Lamar</a>
+                            @endif
+
+                            @if(in_array($role, ['admin', 'pemberi_kerja']))
+                                <a href="{{ route('lowongan.edit', $item->id_lowongan) }}" class="btn btn-primary" style="padding: 6px 10px;">Edit</a>
+                                <form method="POST" action="{{ route('lowongan.destroy', $item->id_lowongan) }}" onsubmit="return confirm('Yakin ingin menghapus lowongan ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-soft-danger" style="width: auto; padding: 6px 10px;">Hapus</button>
+                                </form>
+                            @endif
                         </div>
                     </td>
                 </tr>
