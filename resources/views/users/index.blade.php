@@ -34,7 +34,7 @@
                 <option value="freelancer" {{ request('role') === 'freelancer' ? 'selected' : '' }}>Freelancer</option>
             </select>
             <button type="submit"
-                    style="background:#0F172A;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
+                style="background:#2563EB;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">
                 Filter
             </button>
             @if(request('q') || request('role'))

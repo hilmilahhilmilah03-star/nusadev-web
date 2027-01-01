@@ -35,7 +35,6 @@ Route::middleware('auth')->group(function () {
     // ======================================================
     Route::middleware('role:admin')->group(function () {
         Route::resource('kategori', KategoriController::class)->except(['show']);
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::resource('users', UserController::class)->except(['show']);
     });
 
