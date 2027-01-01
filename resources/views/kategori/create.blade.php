@@ -21,9 +21,9 @@
 
             <div style="margin-bottom:18px;">
                 <label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px;">Deskripsi (Opsional)</label>
-                <textarea name="deskripsi" rows="3" placeholder="Penjelasan singkat kategori pekerjaan"
-                            style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;">{{ old('deskripsi') }}</textarea>
-                @error('deskripsi')
+                <textarea name="deskripsi_kategori" rows="3" placeholder="Penjelasan singkat kategori pekerjaan"
+                            style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;">{{ old('deskripsi_kategori') }}</textarea>
+                @error('deskripsi_kategori')
                     <div style="color:#DC2626;font-size:13px;margin-top:4px;">{{ $message }}</div>
                 @enderror
             </div>

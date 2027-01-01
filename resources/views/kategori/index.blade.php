@@ -39,7 +39,7 @@
                         <tr>
                             <td>KT-{{ str_pad($item->id_kategori, 3, '0', STR_PAD_LEFT) }}</td>
                             <td style="font-weight:600;">{{ $item->nama_kategori }}</td>
-                            <td>{{ $item->deskripsi ?: '-' }}</td>
+                            <td>{{ $item->deskripsi_kategori ?: '-' }}</td>
                             <td>
                                 <div style="display:flex;gap:8px;">
                                     <a href="{{ route('kategori.edit', $item->id_kategori) }}"

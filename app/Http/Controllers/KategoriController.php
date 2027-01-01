@@ -48,7 +48,7 @@ class KategoriController extends Controller
 
         $validated = $request->validate([
             'nama_kategori' => ['required', 'string', 'max:100', 'unique:kategori,nama_kategori,' . $kategori->id_kategori . ',id_kategori'],
-            'deskripsi' => ['nullable', 'string'],
+            'deskripsi_kategori' => ['nullable', 'string'],
         ], [
             'nama_kategori.required' => 'Nama kategori wajib diisi.',
             'nama_kategori.unique' => 'Nama kategori sudah dipakai kategori lain.',
