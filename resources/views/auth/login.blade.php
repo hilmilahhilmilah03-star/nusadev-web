@@ -65,7 +65,7 @@
 </head>
 <body>
     <div class="auth-card">
-        <h1>NusaDev — Micro-Job Lokal</h1>
+        <h1>NusaDev - MicroJob Lokal</h1>
         <p class="sub">Portal Freelance Desain, Media Sosial & Bantuan Harian</p>
 
         @if(session('success'))

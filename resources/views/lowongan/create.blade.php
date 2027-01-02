@@ -28,7 +28,7 @@
 </div>
 
 <div class="card" style="max-width: 820px;">
-    <div style="font-size: 16px; font-weight: 700; margin-bottom: 18px;">Buat Lowongan Micro-Job Baru</div>
+    <div style="font-size: 16px; font-weight: 700; margin-bottom: 18px;">Buat Lowongan MicroJob Baru</div>
 
     <form method="POST" action="{{ route('lowongan.store') }}">
         @csrf
